@@ -13,8 +13,8 @@ transition: slide-left
 # 提纲
 
 - 🐳 **什么是容器? 什么是 Docker? 为什么使用 Docker?**
+- ⚙️ **Docker 的实现原理**
 - 🧩 **Docker 的核心概念**
-- ⚙️ **Docker 的工作原理**
 - 🗂️ **Docker、Docker-Compose 和 Kubernetes 三者区别**
 - 📦 **Docker 和 Docker-Compose 常见使用举例**
 - 🐾 **我踩过的一些坑**
@@ -181,7 +181,7 @@ level: 2
 
 
 ---
-transition: slide-up
+transition: slide-left
 level: 2
 ---
 
@@ -189,3 +189,91 @@ level: 2
 
 - **Podman**：无守护进程的容器引擎
 - **LXC/LXD**：Linux 容器，提供更接近虚拟
+
+---
+transition: slide-up
+---
+
+# ⚙️ **Docker 的实现原理**
+
+- namespace
+- cgroup
+- union filesystem
+
+---
+transition: slide-up
+level: 2
+---
+
+# namespace 简介
+
+* Linux 内核提供的隔离机制
+* 每个容器有独立的 namespace
+* 主要类型：
+  * **PID**：进程隔离
+  * **Network**：网络隔离
+  * **Mount**：文件系统隔离
+  * **IPC**：进程间通信隔离
+  * **UTS**：主机名隔离
+  * **User**：用户隔离
+
+---
+transition: slide-up
+level: 2
+---
+
+# cgroup 简介
+
+* Linux 内核提供的资源限制机制
+* 控制容器使用的 CPU、内存、磁盘等资源
+* 主要功能：
+  * **限制资源使用**：如 CPU、内存、磁盘 I/O、网络带宽
+  * **监控资源使用**：实时监控容器资源使用情况
+
+
+---
+transition: slide-up
+level: 2
+---
+
+# union filesystem 简介
+
+* Linux 内核提供的文件系统合并机制
+* 将多个文件系统层联合挂载到单一视图
+* 写时复制(Copy-on-Write)机制
+* 镜像分层，共享基础层，节省空间
+* Overlay2, AUFS, Device Mapper
+
+<img src="./images/overlay_constructs.webp" alt="Union Filesystem" width="100%">
+
+
+
+
+---
+transition: slide-up
+level: 2
+---
+
+# namespace、cgroup 和 union filesystem 简单 demo
+
+
+---
+
+# 🧩 **Docker 的核心概念**
+
+---
+
+# 🗂️ **Docker、Docker-Compose 和 Kubernetes 三者区别**
+
+---
+
+# 📦 **Docker 和 Docker-Compose 常见使用举例**
+
+---
+
+# 🐾 **我踩过的一些坑**
+
+---
+
+# 📚 **进一步学习资料推荐**
+

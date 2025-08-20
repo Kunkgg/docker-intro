@@ -109,3 +109,6 @@
 ---
 
 要不要我帮你把这个培训整理成一份 **PPT 大纲**（比如分 slide 展示要点+图示+命令示例），这样你直接带着 PPT 培训会更直观？
+
+
+[dive tool](https://github.com/wagoodman/dive)
