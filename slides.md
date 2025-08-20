@@ -247,10 +247,8 @@ level: 2
 <img src="./images/overlay_constructs.webp" alt="Union Filesystem" width="100%">
 
 
-
-
 ---
-transition: slide-up
+transition: slide-left
 level: 2
 ---
 
@@ -258,22 +256,79 @@ level: 2
 
 
 ---
+transition: slide-up
+level: 2
+---
 
 # 🧩 **Docker 的核心概念**
 
+- **镜像（Image）**：只读模板，包含应用和依赖
+- **容器（Container）**：镜像的运行实例，隔离的进程环境
+- **仓库（Registry）**：存储和分发镜像的地方（如 Docker Hub）
+
+---
+transition: slide-up
+level: 2
+---
+
+# **镜像（Image）**：只读模板，包含应用和依赖
+
+---
+transition: slide-up
+level: 2
+---
+
+# **容器（Container）**：镜像的运行实例，隔离的进程环境
+
+
+---
+transition: slide-up
+level: 2
+---
+
+# **仓库（Registry）**：存储和分发镜像的地方（如 Docker Hub）
+
+---
+transition: slide-up
+level: 2
 ---
 
 # 🗂️ **Docker、Docker-Compose 和 Kubernetes 三者区别**
 
+- Docker：单机容器管理
+- Docker-Compose：多容器应用编排
+- Kubernetes：集群容器编排
+
+---
+transition: slide-left
+level: 2
 ---
 
 # 📦 **Docker 和 Docker-Compose 常见使用举例**
 
 ---
+transition: slide-left
+---
 
 # 🐾 **我踩过的一些坑**
 
+* **下载镜像**: 镜像源不可用, 拉不到镜像。需要有科学上网环境或者配置国内镜像加速站
+* **默认路径**: 默认路径 `/var/lib/docker` 占用空间大，需要定期清理, 手动指定路径, 防止系统盘满了
+* **镜像版本**：确保使用的镜像版本与生产环境一致，避免因版本差异导致的问题。
+* **镜像大小**：尽量使用小体积的基础镜像（如 Alpine），减少不必要的依赖。常见的镜像后缀:
+  * `-slim`：精简版, 体积小
+  * `-alpine`：基于 Alpine Linux, 体积小
+  * `-buster`：基于 Debian Buster, 稳定版
+* **数据持久化**：使用卷（Volumes）来持久化数据，避免数据丢失。
+
+
+---
+transition: slide-left
 ---
 
 # 📚 **进一步学习资料推荐**
 
+- [Docker 官方文档](https://docs.docker.com/)
+- [Docker Compose 官方文档](https://docs.docker.com/compose/)
+- [roadmap.sh - docker](https://roadmap.sh/docker)
+- [Docker 官方文档 - 最佳实践](https://docs.docker.com/build/building/best-practices/)
